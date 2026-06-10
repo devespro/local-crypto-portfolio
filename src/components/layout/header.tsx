@@ -4,13 +4,14 @@ import { Flex, HStack, Link, Text, Box, Container } from "@chakra-ui/react"
 import { ColorModeButton } from "@/components/ui/color-mode"
 import { useState, useLayoutEffect } from "react";
 import { LogoutButton } from "../features/logout-button";
+import { messages } from "@/lib/messages";
 
 const navLinks = [
-  { name: "Portfolio", href: "#" },
-  { name: "Markets", href: "#" },
-  { name: "News", href: "#" },
-  { name: "History", href: "#" },
-  { name: "Notifications", href: "#" },
+  { name: messages.nav.portfolio, href: "#" },
+  { name: messages.nav.markets, href: "#" },
+  { name: messages.nav.news, href: "#" },
+  { name: messages.nav.history, href: "#" },
+  { name: messages.nav.notifications, href: "#" },
 ]
 
 export function Header() {
@@ -32,7 +33,6 @@ export function Header() {
     >
       <Container maxW="container.xl" px="8" py="4">
         <Flex align="center" justify="space-between">
-          {/* 1. Logo */}
           <HStack>
             <Text
               fontSize="xl"
@@ -40,9 +40,8 @@ export function Header() {
               letterSpacing="tight"
               color="app.fg"
             >
-              CryptoX 🪙
+              {messages.app.name}
             </Text>
-            {/* 2. Navigation Links */}
             <HStack gap="8" pl={16}>
               {navLinks.map((link) => (
                 <Link
@@ -62,7 +61,6 @@ export function Header() {
             </HStack>
           </HStack>
 
-          {/* 3. Actions */}
           <HStack gap="4">
             <ColorModeButton />
             {isLoggedIn && <LogoutButton />}

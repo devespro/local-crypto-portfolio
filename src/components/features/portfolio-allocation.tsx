@@ -2,6 +2,7 @@
 import { Box, HStack, SimpleGrid, Text } from "@chakra-ui/react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import type { AllocationSegment } from "@/lib/types";
+import { messages } from "@/lib/messages";
 
 type PortfolioAllocationProps = {
   data: AllocationSegment[];
@@ -10,7 +11,7 @@ type PortfolioAllocationProps = {
 export default function PortfolioAllocation({ data }: PortfolioAllocationProps) {
   return (
     <Box p={6} bg="app.bg.surface" rounded="xl" shadow="sm">
-      <Text color="app.fg" fontWeight="bold" mb={6}>Your portfolio allocation</Text>
+      <Text color="app.fg" fontWeight="bold" mb={6}>{messages.dashboard.portfolioAllocation}</Text>
 
       <Box p={6} rounded="xl" color="app.fg">
         <Box height="180px">

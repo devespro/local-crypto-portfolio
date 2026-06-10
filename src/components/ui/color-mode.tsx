@@ -6,6 +6,7 @@ import { ThemeProvider, useTheme } from "next-themes"
 import type { ThemeProviderProps } from "next-themes"
 import * as React from "react"
 import { LuMoon, LuSun } from "react-icons/lu"
+import { messages } from "@/lib/messages"
 
 export interface ColorModeProviderProps extends ThemeProviderProps {}
 
@@ -58,7 +59,7 @@ export const ColorModeButton = React.forwardRef<
       <IconButton
         onClick={toggleColorMode}
         variant="ghost"
-        aria-label="Toggle color mode"
+        aria-label={messages.aria.toggleColorMode}
         size="sm"
         ref={ref}
         {...props}

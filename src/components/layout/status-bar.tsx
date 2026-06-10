@@ -1,5 +1,6 @@
 "use client"
 import { Box, Container, HStack, Flex, Circle, Text } from "@chakra-ui/react";
+import { messages } from "@/lib/messages";
 
 export default function StatusBar() {
     return <Box bg="app.bg.surface" py={2}>
@@ -8,12 +9,12 @@ export default function StatusBar() {
                 <Flex align="center">
                     <Circle size="8px" bg="green.400" mr={2} />
                     <Text fontSize="xs" color="app.fg" fontWeight="medium">
-                        System Online
+                        {messages.statusBar.online}
                     </Text>
                 </Flex>
                 <Text fontSize="xs" color="app.fg.muted">|</Text>
                 <Text fontSize="xs" color="app.fg.muted">
-                    Last update: Just now
+                    {messages.statusBar.lastUpdate}
                 </Text>
             </HStack>
         </Container>

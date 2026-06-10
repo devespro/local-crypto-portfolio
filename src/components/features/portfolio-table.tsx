@@ -3,6 +3,7 @@ import { Table, Button, HStack, Text, Box, Tabs } from "@chakra-ui/react";
 import { Trash2, Pencil, Star } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { assets, coinColors } from "@/lib/mock-data";
+import { messages } from "@/lib/messages";
 import type { Asset } from "@/lib/types";
 
 const tableStyles = {
@@ -34,7 +35,7 @@ const AssetRow = memo(function AssetRow({ row, isFavorite, onToggleFavorite }: A
                         color={isFavorite ? "yellow.400" : "app.fg.muted"}
                         _hover={{ color: "yellow.400", bg: "transparent" }}
                         onClick={() => onToggleFavorite(row.ticker)}
-                        aria-label="Favorite asset"
+                        aria-label={messages.portfolioTable.aria.favorite}
                         p={1}
                         flexShrink={0}
                     >
@@ -76,7 +77,7 @@ const AssetRow = memo(function AssetRow({ row, isFavorite, onToggleFavorite }: A
                         size="xs"
                         color="app.fg.muted"
                         _hover={{ color: "app.fg", bg: "transparent" }}
-                        aria-label="Edit asset"
+                        aria-label={messages.portfolioTable.aria.edit}
                         p={1}
                     >
                         <Pencil size={14} />
@@ -86,7 +87,7 @@ const AssetRow = memo(function AssetRow({ row, isFavorite, onToggleFavorite }: A
                         size="xs"
                         color="app.fg.muted"
                         _hover={{ color: "red.400", bg: "transparent" }}
-                        aria-label="Remove asset"
+                        aria-label={messages.portfolioTable.aria.remove}
                         p={1}
                     >
                         <Trash2 size={14} />
@@ -108,8 +109,8 @@ function AssetTable({ rows, favorites, onToggleFavorite }: AssetTableProps) {
         return (
             <Box py={16} textAlign="center">
                 <Text fontSize="2xl" mb={2}>⭐</Text>
-                <Text fontWeight="medium" color="app.fg" mb={1}>No favorites yet</Text>
-                <Text fontSize="sm" color="app.fg.muted">Star an asset from the Top 100 list to add it here.</Text>
+                <Text fontWeight="medium" color="app.fg" mb={1}>{messages.portfolioTable.empty.title}</Text>
+                <Text fontSize="sm" color="app.fg.muted">{messages.portfolioTable.empty.description}</Text>
             </Box>
         );
     }
@@ -124,11 +125,11 @@ function AssetTable({ rows, favorites, onToggleFavorite }: AssetTableProps) {
         >
             <Table.Header bg="transparent">
                 <Table.Row>
-                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="left">Name</Table.ColumnHeader>
-                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="end">Price</Table.ColumnHeader>
-                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="end">24h %</Table.ColumnHeader>
-                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="end">Holdings</Table.ColumnHeader>
-                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="center">Actions</Table.ColumnHeader>
+                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="left">{messages.portfolioTable.columns.name}</Table.ColumnHeader>
+                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="end">{messages.portfolioTable.columns.price}</Table.ColumnHeader>
+                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="end">{messages.portfolioTable.columns.change24h}</Table.ColumnHeader>
+                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="end">{messages.portfolioTable.columns.holdings}</Table.ColumnHeader>
+                    <Table.ColumnHeader color="app.fg.muted" fontWeight="medium" fontSize="xs" textAlign="center">{messages.portfolioTable.columns.actions}</Table.ColumnHeader>
                 </Table.Row>
             </Table.Header>
             <Table.Body>
@@ -175,9 +176,9 @@ export default function PortfolioTable() {
                             fontSize="sm"
                             fontWeight="medium"
                             color="app.fg.muted"
-                            _selected={{ color: "app.fg", borderColor: "green.500" }}
+                            _selected={{ color: "app.fg", _before: { bg: "green.500" } }}
                         >
-                            Top 100
+                            {messages.portfolioTable.tabs.top100}
                         </Tabs.Trigger>
                         <Tabs.Trigger
                             value="favorites"
@@ -185,9 +186,9 @@ export default function PortfolioTable() {
                             fontSize="sm"
                             fontWeight="medium"
                             color="app.fg.muted"
-                            _selected={{ color: "app.fg", borderColor: "green.500" }}
+                            _selected={{ color: "app.fg", _before: { bg: "green.500" } }}
                         >
-                            Favorites
+                            {messages.portfolioTable.tabs.favorites}
                             {favorites.size > 0 && (
                                 <Box
                                     as="span"

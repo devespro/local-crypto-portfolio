@@ -8,6 +8,7 @@ import AddTransaction from "@/components/features/add-transaction";
 import PortfolioTable from "@/components/features/portfolio-table";
 import TimeRangeSelector from "@/components/features/time-range-selector";
 import { allocationData, portfolioChartData } from "@/lib/mock-data";
+import { messages } from "@/lib/messages";
 
 export default function DashboardPage() {
   const [isMounted, setIsMounted] = useState(false);
@@ -45,7 +46,7 @@ export default function DashboardPage() {
                 gap={{ base: "4", md: "0" }}
               >
                 <Box>
-                  <Text color="app.fg.muted" fontSize="sm" fontWeight="medium">Total Balance</Text>
+                  <Text color="app.fg.muted" fontSize="sm" fontWeight="medium">{messages.dashboard.totalBalance}</Text>
                   <HStack align="baseline" gap="2">
                     <Text fontSize={{ base: "2xl", md: "3xl" }} fontWeight="bold" color="app.fg.balance">
                       $124,592.00

@@ -1,5 +1,6 @@
 import { IconButton } from "@chakra-ui/react"
 import { LuLogOut } from "react-icons/lu"
+import { messages } from "@/lib/messages"
 
 export function LogoutButton() {
   const handleLogout = () => {
@@ -11,7 +12,7 @@ export function LogoutButton() {
     <IconButton
       onClick={handleLogout}
       variant="ghost"
-      aria-label="Logout"
+      aria-label={messages.aria.logout}
       size="sm"
       css={{
         _icon: {

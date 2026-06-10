@@ -18,3 +18,25 @@ export type Asset = {
   value: string;
   positive: boolean;
 };
+
+export type Chain = {
+  id: string;
+  name: string;
+  nativeSymbol: string;
+  color: string;
+};
+
+export type Transaction = {
+  id: string;
+  chainId: string;
+  walletAddress: string;
+  amount: number;
+  createdAt: number;
+};
+
+export type Wallet = {
+  id: string;
+  chainId: string;
+  address: string;
+  createdAt: number;
+};

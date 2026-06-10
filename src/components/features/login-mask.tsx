@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { VStack, Text, Box, Center, PinInput } from "@chakra-ui/react";
+import { messages } from "@/lib/messages";
 
 type LoginMaskProps = {
     onAuthSuccess: () => void;
@@ -48,7 +49,7 @@ export default function LoginMask({ onAuthSuccess }: LoginMaskProps) {
             >
                 <VStack gap="1">
                     <Text color="white" fontSize="md" letterSpacing="0.3em">
-                        SECURED ACCESS
+                        {messages.login.headline}
                     </Text>
                 </VStack>
 
@@ -81,14 +82,14 @@ export default function LoginMask({ onAuthSuccess }: LoginMaskProps) {
 
                 <VStack>
                     <Text color="whiteAlpha.500" fontSize="sm">
-                        You have 5 attempts remaining.
+                        {messages.login.attemptsRemaining}
                     </Text>
                 </VStack>
 
                 <Box h="18px">
                     {isError && (
                         <Text color="red.500" fontSize="14px">
-                            Access denied
+                            {messages.login.accessDenied}
                         </Text>
                     )}
                 </Box>

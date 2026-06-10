@@ -1,6 +1,7 @@
 "use client"
 import { Box, Container, Flex, Text, HStack, Link } from "@chakra-ui/react";
 import { Info } from "lucide-react";
+import { messages } from "@/lib/messages";
 
 export default function Footer() {
     return (
@@ -18,18 +19,18 @@ export default function Footer() {
                         <Info size={14} />
                     </Box>
                     <Text fontSize="xs" color="app.fg.muted" lineHeight="1.7">
-                        Cryptocurrency prices and data are for informational purposes only. This content is not financial advice and should not be construed as such. Investing in cryptocurrencies involves significant risk, including the possible loss of principal. Past performance is not indicative of future results. Always conduct your own research before making any investment decisions.
+                        {messages.footer.disclaimer}
                     </Text>
                 </HStack>
                 <Box borderTop="1px solid" borderColor="app.border" pt={3}>
                     <Flex justify="space-between" align="center">
                         <Text fontSize="xs" color="app.fg.muted">
-                            © 2026 CryptoX. All rights reserved.
+                            {messages.footer.copyright}
                         </Text>
                         <HStack gap={6}>
-                            <Link href="#" fontSize="xs" color="app.fg.muted" _hover={{ color: "app.fg", textDecoration: "none" }}>Privacy</Link>
-                            <Link href="#" fontSize="xs" color="app.fg.muted" _hover={{ color: "app.fg", textDecoration: "none" }}>Terms</Link>
-                            <Link href="#" fontSize="xs" color="app.fg.muted" _hover={{ color: "app.fg", textDecoration: "none" }}>Support</Link>
+                            <Link href="#" fontSize="xs" color="app.fg.muted" _hover={{ color: "app.fg", textDecoration: "none" }}>{messages.footer.privacy}</Link>
+                            <Link href="#" fontSize="xs" color="app.fg.muted" _hover={{ color: "app.fg", textDecoration: "none" }}>{messages.footer.terms}</Link>
+                            <Link href="#" fontSize="xs" color="app.fg.muted" _hover={{ color: "app.fg", textDecoration: "none" }}>{messages.footer.support}</Link>
                         </HStack>
                     </Flex>
                 </Box>
