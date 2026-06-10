@@ -1,7 +1,5 @@
 "use client"
-import AddTransaction from "@/components/features/add-transaction";
 import MainChart from "@/components/features/portfolio-chart";
-import PortfoioRationChart from "@/components/features/portfolio-ratio-chart";
 import PortfolioTable from "@/components/features/portfolio-table";
 import TimeRangeSelector from "@/components/features/time-range-selector";
 import Footer from "@/components/layout/footer";

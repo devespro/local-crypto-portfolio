@@ -5,9 +5,9 @@ export default function MainChart({ data }) {
   // 1. Fetch theme colors dynamically
   // These tokens will automatically return dark-mode equivalents
   const [gridColor, textColor, brandGreen] = useToken('colors', [
-    'border.subtle', // Muted line for grid
-    'fg.muted',      // Muted grey for text
-    'green.500'      // The "brand" color for the line
+    'app.border',
+    'app.fg.muted',
+    'green.500'
   ]);
 
   return (
@@ -80,19 +80,19 @@ const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     return (
       <Box
-        bg="bg.panel" // Chakra v3 token for the card background
+        bg="app.bg.surface"
         p="3"
         shadow="2xl"
         borderRadius="lg"
         border="1px solid"
         opacity={0.9}
-        borderColor="border.subtle"
-        backdropFilter="blur(8px)" // Adds a "glassmorphism" feel
+        borderColor="app.border"
+        backdropFilter="blur(8px)"
       >
-        <Text fontSize="xs" color="fg.muted" mb="1">
+        <Text fontSize="xs" color="app.fg.muted" mb="1">
           {payload[0].payload.time}
         </Text>
-        <Text fontSize="md" fontWeight="bold">
+        <Text fontSize="md" fontWeight="bold" color="app.fg">
           ${payload[0].value.toLocaleString()}
         </Text>
       </Box>

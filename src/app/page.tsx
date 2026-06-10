@@ -1,27 +1,18 @@
 "use client"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Center, Spinner } from "@chakra-ui/react"
-import { useColorModeValue } from "@/components/ui/color-mode" // Importing your custom hook
-import router from "next/router"
+import { useColorModeValue } from "@/components/ui/color-mode"
 
 export default function RootPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  
-  // Define theme-aware colors
+  const router = useRouter()
   const bgColor = useColorModeValue("white", "gray.900")
   const spinnerColor = useColorModeValue("green.600", "green.400")
 
   useEffect(() => {
     const session = localStorage.getItem("user_session")
-    
-    // Small delay can prevent "flicker" if the check is too fast
     const timeout = setTimeout(() => {
-      if (session) {
-        router.replace("/dashboard")
-      } else {
-        router.replace("/login")
-      }
+      router.replace(session ? "/dashboard" : "/login")
     }, 1000)
 
     return () => clearTimeout(timeout)

@@ -52,7 +52,7 @@ export function Header() {
                   fontWeight="medium"
                   color="app.fg.muted"
                   _hover={{
-                    color: "blue.500",
+                    color: "app.fg",
                     textDecoration: "none"
                   }}
                 >
