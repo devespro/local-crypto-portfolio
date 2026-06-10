@@ -1,32 +1,25 @@
-"use client"
-import { useState, useEffect } from "react"
-import { VStack, Text, Spinner, Center, Box, PinInput } from "@chakra-ui/react"
+"use client";
+import { useEffect, useState } from "react";
+import { VStack, Text, Box, Center, PinInput } from "@chakra-ui/react";
 
-export default function LoginMask({ onAuthSuccess }: { onAuthSuccess: () => void }) {
-    const [isMounted, setIsMounted] = useState(false)
-    const [isError, setIsError] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
-    const [formKey, setFormKey] = useState(0)
+type LoginMaskProps = {
+    onAuthSuccess: () => void;
+};
+
+export default function LoginMask({ onAuthSuccess }: LoginMaskProps) {
+    const [isMounted, setIsMounted] = useState(false);
+    const [isError, setIsError] = useState(false);
+    const [formKey, setFormKey] = useState(0);
 
     useEffect(() => {
-        setIsMounted(true)
-    }, [])
-
-    const shakeAnimation = `
-        @keyframes shake {
-            0% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            50% { transform: translateX(8px); }
-            75% { transform: translateX(-8px); }
-            100% { transform: translateX(0); }
-        }
-    `;
+        setIsMounted(true);
+    }, []);
 
     const handleComplete = (e: { value: string[] }) => {
         const pin = e.value.join("");
 
         if (pin === "1234") {
-            localStorage.setItem("user_session", "authenticated")
+            localStorage.setItem("user_session", "authenticated");
             onAuthSuccess();
             setTimeout(() => {
                 window.location.href = "/dashboard";
@@ -35,12 +28,12 @@ export default function LoginMask({ onAuthSuccess }: { onAuthSuccess: () => void
             setIsError(true);
             setTimeout(() => {
                 setIsError(false);
-                setFormKey(prev => prev + 1);
+                setFormKey((prev) => prev + 1);
             }, 700);
         }
     };
 
-    if (!isMounted) return null
+    if (!isMounted) return null;
 
     return (
         <Center h="100vh" w="100vw">
@@ -54,28 +47,19 @@ export default function LoginMask({ onAuthSuccess }: { onAuthSuccess: () => void
                 gap="10"
             >
                 <VStack gap="1">
-                    <Text color="white" fontWeight="" fontSize="md" letterSpacing="0.3em">
+                    <Text color="white" fontSize="md" letterSpacing="0.3em">
                         SECURED ACCESS
                     </Text>
                 </VStack>
 
                 <PinInput.Root
-                    key={formKey} // Resets entire input group on error
+                    key={formKey}
                     onValueComplete={handleComplete}
                     autoFocus
                     mask
                     animation={isError ? "shake 0.4s ease-in-out" : "none"}
-                    css={{
-                        "&": {
-                            "@layer base": {
-                                [shakeAnimation]: "",
-                            },
-                        },
-                    }}
                 >
-                    <PinInput.Control
-                        gap="4"
-                    >
+                    <PinInput.Control gap="4">
                         {[0, 1, 2, 3].map((i) => (
                             <PinInput.Input
                                 key={i}
@@ -87,14 +71,14 @@ export default function LoginMask({ onAuthSuccess }: { onAuthSuccess: () => void
                                 borderColor="whiteAlpha.300"
                                 _focus={{
                                     borderColor: "green.400",
-                                    // 🟢 The signature Neon Glow
                                     boxShadow: "0 0 20px rgba(0, 255, 0, 0.4)",
-                                    outline: "none"
+                                    outline: "none",
                                 }}
                             />
                         ))}
                     </PinInput.Control>
                 </PinInput.Root>
+
                 <VStack>
                     <Text color="whiteAlpha.500" fontSize="sm">
                         You have 5 attempts remaining.
@@ -103,12 +87,12 @@ export default function LoginMask({ onAuthSuccess }: { onAuthSuccess: () => void
 
                 <Box h="18px">
                     {isError && (
-                        <Text color="red.500" fontWeight="" letterSpacing="" fontSize="14px">
+                        <Text color="red.500" fontSize="14px">
                             Access denied
                         </Text>
                     )}
                 </Box>
             </VStack>
         </Center>
-    )
+    );
 }

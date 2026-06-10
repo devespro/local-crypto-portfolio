@@ -1,29 +1,27 @@
-"use client"
+"use client";
 import "./globals.css";
-import { Provider } from "@/components/ui/provider"
-import { useState, useEffect } from "react"
-import { useRouter, usePathname } from "next/navigation"
+import { Provider } from "@/components/ui/provider";
+import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+
+const VALID_ROUTES = ["/login", "/dashboard"] as const;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const router = useRouter()
-  const pathname = usePathname()
+  const router = useRouter();
+  const pathname = usePathname();
 
-  // 🛡️ Router Guard Logic
   useEffect(() => {
-    const session = localStorage.getItem("user_session")
-    const isAuth = session === "authenticated"
-    const isValidRoute = pathname === "/login" || pathname === "/dashboard"
+    const isAuth = localStorage.getItem("user_session") === "authenticated";
+    const isValidRoute = (VALID_ROUTES as readonly string[]).includes(pathname);
+
     if (!isValidRoute) {
-      router.replace(isAuth ? "/dashboard" : "/login")
-      return
-    }
-    if (!isAuth && pathname !== "/login") {
-      router.replace("/login")
+      router.replace(isAuth ? "/dashboard" : "/login");
+    } else if (!isAuth && pathname !== "/login") {
+      router.replace("/login");
     } else if (isAuth && pathname === "/login") {
-      router.replace("/dashboard")
+      router.replace("/dashboard");
     }
-  }, [isAuthenticated, pathname, router])
+  }, [pathname, router]);
 
   return (
     <html lang="en" suppressHydrationWarning={true}>

@@ -1,13 +1,18 @@
 import { Flex, Box } from "@chakra-ui/react";
+import type { ReactNode } from "react";
 import Footer from "./footer";
 import { Header } from "./header";
 import StatusBar from "./status-bar";
 
-export default function PageLayout({ children }) {
+type PageLayoutProps = {
+    children: ReactNode;
+};
+
+export default function PageLayout({ children }: PageLayoutProps) {
     return (
         <Flex
             direction="column"
-            minH="100vh" // Full viewport height
+            minH="100vh"
             overflow="hidden"
             bg="app.bg.canvas"
         >
@@ -16,9 +21,9 @@ export default function PageLayout({ children }) {
 
             <Box
                 as="main"
-                flex="1"              // Grows to fill space
-                display="flex"        // 🚀 NEW: Ensures children can fill space
-                flexDirection="column" // 🚀 NEW: Keeps vertical flow
+                flex="1"
+                display="flex"
+                flexDirection="column"
                 w="full"
             >
                 {children}
